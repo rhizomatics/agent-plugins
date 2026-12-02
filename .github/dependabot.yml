@@ -1,0 +1,22 @@
+# Dependency updates, in the shape shared across rhizomatics repos (policies/project_standards.md in rhizomatics/hq).
+# This repo has no package manifests, so only its GitHub Actions are updated. Version updates run on the 1st and
+# 15th; security updates are raised as soon as an alert opens.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: cron
+      cronjob: "0 6 1,15 * *"
+    cooldown:
+      default-days: 7
+    groups:
+      # Trusted: auto-merged by admin-dependabot-automerge.yml once checks pass.
+      astral:
+        patterns: ["astral-sh/*"]
+      actions:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
