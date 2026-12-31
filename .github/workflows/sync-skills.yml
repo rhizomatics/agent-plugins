@@ -1,0 +1,37 @@
+# Copies each plugin's skills from its tool's repo into skills/, for OpenChamber's catalogue and OpenCode (scripts/sync_skills.py).
+name: Sync skills
+
+on:
+  schedule:
+    - cron: "43 5 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.claude-plugin/marketplace.json, scripts/sync_skills.py, .github/workflows/sync-skills.yml]
+
+permissions: {}
+
+concurrency:
+  group: sync-skills
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Copy the skills
+        run: python3 scripts/sync_skills.py
+      - name: Commit
+        env:
+          PUSH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add skills
+          git diff --cached --quiet && exit 0
+          git commit -m "Update skills from their repos"
+          git push "https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
