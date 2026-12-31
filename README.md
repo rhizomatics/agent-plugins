@@ -6,6 +6,8 @@ Plugin marketplace for [Rhizomatics](https://www.rhizomatics.org.uk) open source
 
 ## Install
 
+### Claude Code
+
 In [Claude Code](https://claude.com/claude-code), add the marketplace once:
 
 ```bash
@@ -18,11 +20,29 @@ Then install the plugins you want:
 claude plugin install homeassistant-repl@rhizomatics
 ```
 
-For other agents (GitHub Copilot, Codex, Cursor, Gemini and more), the [`skills` CLI](https://skills.sh) installs a
-plugin's skills straight from its folder, e.g.
+### OpenChamber
+
+In **Settings → Skills → Catalog**, add `rhizomatics/agent-plugins` as a source, then install the skills you want, for every project
+or for one.
+
+### OpenCode
+
+Add this to `~/.config/opencode/opencode.json`, or to a project's `opencode.json`. It loads every skill here, with whichever model
+you use, and picks up new versions by itself:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": ["https://raw.githubusercontent.com/rhizomatics/agent-plugins/main/skills/"]
+}
+```
+
+### Other agents
+
+For GitHub Copilot, Codex, Cursor, Gemini and more, use the [`skills` CLI](https://skills.sh):
 
 ```bash
-npx skills add https://github.com/rhizomatics/homeassistant-repl/tree/main/plugin/skills/ha-repl
+npx skills add rhizomatics/agent-plugins
 ```
 
 ## Plugins
@@ -41,3 +61,6 @@ its own (`plugin/`), so that folder can be submitted to the Claude plugin direct
 2. Add an entry for it to [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) here, with a
    `git-subdir` source: `url` the tool's repo, `path` `plugin`.
 3. Run `claude plugin validate .` here and `claude plugin validate plugin` in the tool's repo.
+
+`skills/` holds copies of each plugin's skills, for the agents that need the files here. The
+[Sync skills](.github/workflows/sync-skills.yml) workflow updates them daily and when the marketplace changes: never edit them by hand.

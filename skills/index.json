@@ -1,0 +1,11 @@
+{
+  "skills": [
+    {
+      "name": "ha-repl",
+      "version": "664b5f0c4d33",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

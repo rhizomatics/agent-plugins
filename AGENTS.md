@@ -14,3 +14,5 @@ before starting it:
 - See also [every policy](https://hq.rhizomatics.org.uk/policies/).
 
 <!-- hq:end -->
+
+`skills/` is copied from each tool's repo by `scripts/sync_skills.py`: change a skill in the tool's repo, never here.
